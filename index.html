@@ -621,15 +621,65 @@
       text-decoration: none;
     }
 
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      transition: all 0.3s;
+      transform-origin: center;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
     @media (max-width: 900px) {
-      nav { padding: 1rem 2rem; }
-      section { padding: 5rem 2rem; }
-      .hero { padding: 0 2rem; }
-      .hero-scroll { left: 2rem; }
+      nav { padding: 1rem 1.5rem; position: relative; }
+      section { padding: 5rem 1.5rem; }
+      .hero { padding: 0 1.5rem; }
+      .hero-scroll { left: 1.5rem; }
       .about-grid, .contact-inner, .edu-grid, .projects-grid { grid-template-columns: 1fr; gap: 3rem; }
       .project-card.featured { flex-direction: column; grid-column: span 1; }
       .project-card.featured .project-visual { width: 100%; }
-      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem 2rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem 1.5rem; }
+
+      .hamburger { display: flex; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(248, 247, 244, 0.98);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 0.5rem 0;
+        z-index: 99;
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a {
+        display: block;
+        padding: 1rem 1.5rem;
+        font-size: 0.95rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links li:last-child a { border-bottom: none; }
     }
   </style>
 </head>
@@ -637,11 +687,16 @@
 
   <nav>
     <a href="#" class="nav-logo">Joey Sacco</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Work</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about" class="nav-close">About</a></li>
+      <li><a href="#projects" class="nav-close">Work</a></li>
+      <li><a href="#education" class="nav-close">Education</a></li>
+      <li><a href="#contact" class="nav-close">Contact</a></li>
     </ul>
   </nav>
 
@@ -976,6 +1031,22 @@
     <p>© 2025 Joseph Sacco. All rights reserved.</p>
     <a href="#home">Back to top ↑</a>
   </footer>
+
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-close').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+  </script>
 
 </body>
 </html>
