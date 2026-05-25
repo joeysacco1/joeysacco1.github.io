@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joey Sacco — Product Designer & UX Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1b2a;
+      --navy-mid: #1a2e45;
+      --navy-light: #243b55;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --white: #f8f7f4;
+      --gray: #8a9bb0;
+      --light-bg: #f2f0eb;
+      --card-bg: #ffffff;
+      --text: #1a1a2e;
+      --text-muted: #5a6a7a;
+      --border: #e2ddd5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--navy); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      padding: 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -5%;
+      right: -20%;
+      width: 900px;
+      height: 900px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, 0.08);
+    }
+
+    .hero-content {
+      max-width: 800px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      padding: 0.35rem 1rem;
+      border-radius: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 1.125rem;
+      color: var(--gray);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      padding: 0.875rem 2rem;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      border: 1px solid rgba(248, 247, 244, 0.25);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.875rem 2rem;
+      border-radius: 4px;
+      font-weight: 400;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(248, 247, 244, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* SECTION BASE */
+    section { padding: 7rem 4rem; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 3rem;
+    }
+
+    /* ABOUT */
+    .about { background: var(--light-bg); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+      margin-top: 1rem;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      font-size: 1.0625rem;
+      line-height: 1.8;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      border-radius: 6px;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .skills-list {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .skill-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .skill-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 3px;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .tag.outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* PROJECTS */
+    .projects { background: var(--white); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(13, 27, 42, 0.1);
+    }
+
+    .project-card.featured {
+      grid-column: span 2;
+      flex-direction: row;
+    }
+
+    .project-visual {
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .project-card.featured .project-visual {
+      width: 45%;
+      min-height: 320px;
+    }
+
+    .project-visual-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .project-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-visual-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(201, 168, 76, 0.8);
+    }
+
+    .pv-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .project-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-type {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .project-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 1px;
+      width: fit-content;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover { color: var(--gold); }
+
+    /* EDUCATION */
+    .education { background: var(--navy); }
+
+    .education .section-title { color: var(--white); }
+    .education .section-label { color: var(--gold); }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .edu-card {
+      border: 1px solid rgba(248,247,244,0.12);
+      border-radius: 8px;
+      padding: 2rem;
+    }
+
+    .edu-year {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .edu-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .edu-degree {
+      font-size: 0.88rem;
+      color: var(--gray);
+      margin-bottom: 1rem;
+    }
+
+    .edu-courses {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .edu-courses li {
+      font-size: 0.8rem;
+      color: rgba(138,155,176,0.8);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .edu-courses li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    /* CONTACT */
+    .contact { background: var(--light-bg); }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-text p {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--text);
+      padding: 1rem 1.25rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--navy);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-item-text span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      padding: 2rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(248,247,244,0.08);
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    footer a {
+      font-size: 0.8rem;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 2rem; }
+      section { padding: 5rem 2rem; }
+      .hero { padding: 0 2rem; }
+      .hero-scroll { left: 2rem; }
+      .about-grid, .contact-inner, .edu-grid, .projects-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .project-card.featured { flex-direction: column; grid-column: span 1; }
+      .project-card.featured .project-visual { width: 100%; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Joey Sacco</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-tag">Product Designer & UX Engineer</span>
+      <h1>Designing experiences<br>that <em>feel</em> effortless.</h1>
+      <p class="hero-sub">
+        B.S. Informatics — Indiana University Bloomington. Specializing in Human-Computer Interaction, accessibility, and end-to-end product design from research to launch.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span class="scroll-line"></span>
+      Scroll to explore
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Human-centered design,<br>from research to code.</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm Joey Sacco — a Product Designer and front-end developer with a B.S. in Informatics from Indiana University Bloomington, where I specialized in Human-Computer Interaction and Human-Centered Computing.
+        </p>
+        <p>
+          I work across the full design lifecycle: user research, wireframing, prototyping, accessibility evaluation, and implementation. I care deeply about building interfaces that are not just beautiful, but genuinely usable for everyone.
+        </p>
+        <p>
+          Currently working as a Field IT Technician at Kassity Management Group while pursuing full-time opportunities in UX and product design.
+        </p>
+        <div class="skills-list">
+          <div class="skill-row">
+            <span class="skill-label">Design</span>
+            <div class="skill-tags">
+              <span class="tag">Figma</span>
+              <span class="tag">Adobe XD</span>
+              <span class="tag">Canva</span>
+              <span class="tag">Wireframing</span>
+              <span class="tag">Prototyping</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Development</span>
+            <div class="skill-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Python</span>
+              <span class="tag">Bootstrap</span>
+              <span class="tag">Flask</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Research & Methods</span>
+            <div class="skill-tags">
+              <span class="tag outline">Heuristic Evaluation</span>
+              <span class="tag outline">KLM Analysis</span>
+              <span class="tag outline">User Interviews</span>
+              <span class="tag outline">Usability Testing</span>
+              <span class="tag outline">WCAG Accessibility</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">7+</div>
+          <div class="stat-label">UX & Dev Projects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">B.S.</div>
+          <div class="stat-label">Informatics, IU Bloomington</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">HCI</div>
+          <div class="stat-label">Specialization</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2025</div>
+          <div class="stat-label">Graduate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-title">Projects & Portfolio</h2>
+    <div class="section-divider"></div>
+    <div class="projects-grid">
+
+      <!-- FEATURED: Club Central -->
+      <div class="project-card featured">
+        <div class="project-visual">
+          <div class="pv-grid"></div>
+          <div class="project-visual-inner">
+            <span class="project-icon">🎓</span>
+            <span class="project-visual-label">Capstone Project</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-type">UX Design & Front-End Development</div>
+          <h3 class="project-title">Club Central</h3>
+          <p class="project-desc">
+            Designed and built a platform for 750+ Indiana University student organizations to manage events and communication. Created responsive layouts in Figma and implemented with HTML, CSS, and Bootstrap. Conducted usability testing and incorporated student feedback to improve user flow. Presented at IU's Luddy Capstone Expo.
+          </p>
+          <div class="project-pills">
+            <span class="pill">Figma</span>
+            <span class="pill">HTML/CSS</span>
+            <span class="pill">Bootstrap</span>
+            <span class="pill">Usability Testing</span>
+            <span class="pill">Capstone</span>
+          </div>
+          <a href="https://github.com/joeysacco1/club-central" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+
+      <!-- Ski City -->
+      <div class="project-card">
+        <div class="project-visual" style="background: #1a2e45;">
+          <div class="pv-grid"></div>
+          <div class="project-visual-inner">
+            <span class="project-icon">🎿</span>
+            <span class="project-visual-label">Full-Stack App</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Product Design & Development</div>
+          <h3 class="project-title">Ski City Reservation App</h3>
+          <p class="project-desc">
+            Flask-based reservation system with dynamic data rendering and a Bootstrap UI. Focused on streamlined user logic and efficient reservation workflows.
+          </p>
+          <div class="project-pills">
+            <span class="pill">Python</span>
+            <span class="pill">Flask</span>
+            <span class="pill">Bootstrap</span>
+            <span class="pill">Jinja</span>
+          </div>
+          <a href="https://github.com/joeysacco1/ski-city-reservation" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+
+      <!-- UX Redesign Audit -->
+      <div class="project-card">
+        <div class="project-visual" style="background: #1f1635;">
+          <div class="pv-grid"></div>
+          <div class="project-visual-inner">
+            <span class="project-icon">🔍</span>
+            <span class="project-visual-label">UX Research</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-type">UX Design & Research</div>
+          <h3 class="project-title">UX Redesign Audit — E-commerce Checkout</h3>
+          <p class="project-desc">
+            Conducted heuristic evaluation and user testing to identify pain points in an e-commerce checkout flow. Redesigned in Figma, reducing friction and increasing task completion speed.
+          </p>
+          <div class="project-pills">
+            <span class="pill">Figma</span>
+            <span class="pill">Heuristic Eval</span>
+            <span class="pill">User Testing</span>
+          </div>
+          <a href="https://www.figma.com/proto/9vyHbZfHqkxsKGSgOoBZ5U/The-Mental-Health-Prototype?node-id=80-2827" target="_blank" class="project-link">View Prototype →</a>
+        </div>
+      </div>
+
+      <!-- Chicago Bears -->
+      <div class="project-card">
+        <div class="project-visual" style="background: #0b2041;">
+          <div class="pv-grid"></div>
+          <div class="project-visual-inner">
+            <span class="project-icon">🏈</span>
+            <span class="project-visual-label">Front-End Dev</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Front-End Development</div>
+          <h3 class="project-title">Chicago Bears Fan Site</h3>
+          <p class="project-desc">
+            Branded, responsive fan community site built with HTML, CSS, and JavaScript. Features team history, a live news section covering the 2025 NFL Draft, and a personal blog.
+          </p>
+          <div class="project-pills">
+            <span class="pill">HTML</span>
+            <span class="pill">CSS</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">Responsive Design</span>
+          </div>
+          <a href="https://github.com/joeysacco1/chicago-bears-fan-site" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+
+      <!-- KLM & Heuristic Evaluation -->
+      <div class="project-card">
+        <div class="project-visual" style="background: #1a2a1a;">
+          <div class="pv-grid"></div>
+          <div class="project-visual-inner">
+            <span class="project-icon">📊</span>
+            <span class="project-visual-label">UX Analysis</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-type">UX Research & Analysis</div>
+          <h3 class="project-title">KLM & Heuristic Evaluation — Chevrolet MyLink</h3>
+          <p class="project-desc">
+            Full Nielsen's 10 Heuristic Evaluation of the Chevrolet MyLink infotainment system with severity ratings. KLM analysis across 5 tasks comparing touchscreen vs. physical controls.
+          </p>
+          <div class="project-pills">
+            <span class="pill">KLM Modeling</span>
+            <span class="pill">Nielsen's Heuristics</span>
+            <span class="pill">Infotainment</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CVS Infotainment -->
+      <div class="project-card">
+        <div class="project-visual" style="background: #2a1a1a;">
+          <div class="pv-grid"></div>
+          <div class="project-visual-inner">
+            <span class="project-icon">🚗</span>
+            <span class="project-visual-label">Interaction Design</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-type">UX Design & Accessibility</div>
+          <h3 class="project-title">CVS Infotainment System</h3>
+          <p class="project-desc">
+            Group UX design project creating a car infotainment interface in Microsoft Visio. Individual accessibility critique applying WCAG principles to identify colorblind usability barriers.
+          </p>
+          <div class="project-pills">
+            <span class="pill">Microsoft Visio</span>
+            <span class="pill">WCAG</span>
+            <span class="pill">Accessibility</span>
+            <span class="pill">Interaction Design</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="education" id="education">
+    <div class="section-label">Education</div>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="section-divider"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">Aug 2022 – May 2025</div>
+        <div class="edu-school">Indiana University Bloomington</div>
+        <div class="edu-degree">B.S. Informatics — Human-Computer Interaction & Human-Centered Computing</div>
+        <ul class="edu-courses">
+          <li>UX/UI Design</li>
+          <li>Responsive Web Design</li>
+          <li>Interactive Design</li>
+          <li>UX Research</li>
+          <li>Ethics & Privacy in Tech</li>
+          <li>Capstone UX System Design</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Aug 2020 – May 2022</div>
+        <div class="edu-school">Milwaukee School of Engineering</div>
+        <div class="edu-degree">User Experience Engineering</div>
+        <ul class="edu-courses">
+          <li>Psychology of Design</li>
+          <li>UX Writing</li>
+          <li>Information Architecture</li>
+          <li>UX Research</li>
+          <li>Interactive Design</li>
+          <li>Ethics & Privacy in Tech</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's work together.</h2>
+    <div class="section-divider"></div>
+    <div class="contact-inner">
+      <div class="contact-text">
+        <p>
+          I'm actively seeking full-time opportunities in UX design and product design. Whether you have a role in mind, a project to collaborate on, or just want to connect — my inbox is always open.
+        </p>
+        <a href="mailto:josephjsacco@gmail.com" class="btn-primary" style="display: inline-block;">Send Me an Email</a>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:josephjsacco@gmail.com" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <span>josephjsacco@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/joseph-sacco1" target="_blank" class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div class="contact-item-text">
+            <strong>LinkedIn</strong>
+            <span>linkedin.com/in/joseph-sacco1</span>
+          </div>
+        </a>
+        <a href="https://github.com/joeysacco1" target="_blank" class="contact-item">
+          <div class="contact-icon">⌨️</div>
+          <div class="contact-item-text">
+            <strong>GitHub</strong>
+            <span>github.com/joeysacco1</span>
+          </div>
+        </a>
+        <div class="contact-item" style="cursor: default;">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Location</strong>
+            <span>Gardnerville, NV — Open to remote</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Joseph Sacco. All rights reserved.</p>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+</body>
+</html>
